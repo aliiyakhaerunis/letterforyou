@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>letter for you ☆</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+            body {
+    font-family: 'Poppins', sans-serif;;
+    background: linear-gradient(
+        135deg,
+        #ff5f9e 0%,
+        #ff85b3 30%,
+        #f7a1c4 60%,
+        #c06c84 100%
+    );
+    min-height: 100vh;
+    padding: 20px;
+            }
+
+    .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 35px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+        .header {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 50px;
+    padding: 20px;
+}
+
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+       .header p {
+    font-size: 18px;
+    opacity: 0.95;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.25);
+}
+
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 10px;
+        }
+
+        .envelope {
+            background: linear-gradient(145deg, #ffffff 0%, #fff5f8 100%);
+            border-radius: 20px;
+            padding: 35px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .envelope:nth-child(1) { animation-delay: 0.1s; }
+        .envelope:nth-child(2) { animation-delay: 0.2s; }
+        .envelope:nth-child(3) { animation-delay: 0.3s; }
+        .envelope:nth-child(4) { animation-delay: 0.4s; }
+        .envelope:nth-child(5) { animation-delay: 0.5s; }
+        .envelope:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b9d, #ffd93d, #6bcf7f, #4d96ff, #ff6b9d);
+            background-size: 300% 100%;
+            animation: gradientMove 4s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .envelope:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(255,107,157,0.4);
+        }
+
+        .envelope::after {
+            content: '✨';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .envelope:hover::after {
+            opacity: 1;
+            transform: rotate(20deg);
+        }
+
+        .envelope-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope:hover .envelope-icon {
+            animation: spin 0.6s ease;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .envelope-title {
+            font-size: 24px;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .envelope-subtitle {
+            font-size: 15px;
+            color: #999;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 22px;
+            animation: swing 2s ease infinite;
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #ffffff 0%, #fff5f8 100%);
+            border-radius: 30px;
+            padding: 45px;
+            max-width: 550px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.4);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: scale(0.8) translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,157,0.4);
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 6px 20px rgba(255,107,157,0.6);
+        }
+
+        .password-form {
+            text-align: center;
+        }
+
+        .password-form h2 {
+            color: #ff6b9d;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .password-form .icon-lock {
+            font-size: 60px;
+            margin-bottom: 25px;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .pin-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .pin-input {
+            width: 65px;
+            height: 75px;
+            font-size: 32px;
+            text-align: center;
+            border: 3px solid #ffe0eb;
+            border-radius: 15px;
+            background: white;
+            color: #ff6b9d;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .pin-input:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 5px rgba(255,107,157,0.2), 0 6px 15px rgba(0,0,0,0.15);
+            transform: scale(1.05);
+        }
+
+        .pin-input::placeholder {
+            color: #ffc0d3;
+        }
+
+        .password-form button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 6px 20px rgba(255,107,157,0.4);
+        }
+
+        .password-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,107,157,0.5);
+        }
+
+        .password-form button:active {
+            transform: translateY(-1px);
+        }
+
+        .error-msg {
+            color: #ff4757;
+            font-size: 15px;
+            margin-top: 15px;
+            display: none;
+            background: #ffe0e0;
+            padding: 12px;
+            border-radius: 10px;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .letter-content {
+            display: none;
+        }
+
+        .letter-content h2 {
+            color: #ff6b9d;
+            margin-bottom: 30px;
+            font-size: 30px;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #ffe0eb;
+        }
+
+        .letter-content .letter-text {
+            line-height: 2;
+            color: #444;
+            white-space: pre-wrap;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .letter-content .signature {
+            text-align: right;
+            font-style: italic;
+            color: #ff6b9d;
+            font-size: 18px;
+            padding-top: 25px;
+            border-top: 2px solid #ffe0eb;
+        }
+
+        @media (max-width: 768px) {
+            .letters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .modal-content {
+                padding: 35px 25px;
+            }
+
+            .pin-input {
+                width: 55px;
+                height: 65px;
+                font-size: 28px;
+            }
+
+            .pin-container {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💌</h1>
+            <p>☆ Congratulations! You are a special person, and this letter is from Liya— 
+                written with care, just for you. （ ˶ˆ꒳ˆ˵ ）♡</p>
+        </div>
+        
+        <div class="letters-grid" id="letterGrid"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">×</button>
+            
+            <div class="password-form" id="passwordForm">
+                <div class="icon-lock">🔒</div>
+                <h2 id="modalTitle"></h2>
+                <p style="color: #999; margin-bottom: 20px;">Masukkin PIN yang aku kirim di chat ya!</p>
+                
+                <div class="pin-container">
+                    <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin1">
+                    <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin2">
+                    <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin3">
+                    <input type="text" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]*" id="pin4">
+                </div>
+                
+                <button onclick="checkPassword()">Buka disiniw</button>
+                <p class="error-msg" id="errorMsg">❌ Hayoloo PIN nya salah! Coba cek lagii :p</p>
+            </div>
+
+            <div class="letter-content" id="letterContent">
+                <h2 id="letterTitle"></h2>
+                <div class="letter-text" id="letterText"></div>
+                <div class="signature" id="letterSignature"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =================================================
+        // EDIT BAGIAN INI UNTUK ISI SURAT & PIN (4 ANGKA)
+        // =================================================
+        const letters = [
+            {
+                id: 1,
+                icon: "💌",
+                title: "Aether",
+                password: "0907", // Ganti dengan 4 angka
+                content: `congrats u passed the key! (∩˃ᴗ˂∩) this password is based from the date we mutually added each other on discord hehew.
+                
+                haii maliowww, selamat tahun baru yaaa! >_<
+aku mau kirim ini sebelum tahun 2025 bener bener selesai, disinii aku cuma mau bilang makasih ajaa udah mau temenan sama aku even kita kenalan online hehew. makasih yaa kakk karena udah pernah hadir di pertengahan tahun - akhir tahun inii. it sounds dramatic tapi bener deh entah itu lewat obrolan kecil, main roblok, cerita random, atau sekadar nemenin di hari-hari aku yang capek jujur aku mau berterimakasih banget udah ditemeninn. dan kalo boleh jujur lagi pun kehadiran kamu waktu itu bikin hariku lebih berwarna, lebih bersemangat dan itu sesuatu yang akan aku inget dengan baik baik ketika kenal kamuu :D kamu pernah minta maaf dan bilang kalo misalnya aku nyesel ketemu kamu tapii aku gapernah berpikir ituu justruu aku bersyukur ketemu kamu kakk. berkat kamu, aku belajar banyak hal tentang komunikasi, kedewasaan atau mahamin perasaan masing masing.
+
+aku ngetik ini juga gaada maksud apa-apa selain bilang makasihh karna aku juga paham posisi kita sekarang, dan i really appreciate that apalagi we still can be friend. i just want u to know that there was someone who sincerely appreciated ur presence and that's me! semogaa kamuu tetep jadi malio yang aku kenal ya kakk, dan baik baik ke semua oranggg. apalagi aku harap di 2026 nanti kamu masih selalu dikelilingi hal-hal baik, orang-orang yang tulus, dan semuanya yang bisa bikin kamu happyyy teruuss. terakhirr, you made me happy when im at my lowest point and you deserve a bunch of happiness. semangat teruss kakk, may 2026 awalys give u reasons to smile ദ്ദി◝ ⩊ ◜.ᐟ`,
+                signature: "sincerely, liyaw ⋆.𐙚 ̊"
+            },
+            {
+                id: 2,
+                icon: "💌",
+                title: "Astraea",
+                password: "2804", // Ganti dengan 4 angka
+                content: `congrats u passed the key! (∩˃ᴗ˂∩) this password is based from your birthdate hehew.
+                
+                haiii andien! kamuu apa kabarr? hope everythings goes well yaa! 
+eumm gue cuma mau nulis curahan hati gue aja karna ini di penghujung tahun 2025 heheh. lo tau kan ya gue anaknya pekaan mampus, kayaknya gue udh 2-3 bulan notice kalo lo emang lagi bingung sama diri lo.. gue dah mikir lumayan lama untuk ngetik ini karna sebenernya dari dulu gue pengen reply setiap story lo, tapi kayaknya gue juga butuh waktu buat memproses semuanya.. disamping itupun emang rasanya gue belum stabil secara mental untuk bisa ngobrol sama lo karna ditengah hiruk pikuk semester 5 yang bikin gue gila wkwk. pertama, gue mau minta maaf karena di salah satu masa tersulit lo pas itu, gue gabisa bantu dan gabisa jadi salah satu pendengar curahan hati lo. sejujurnya gue mau banget reply sg lo dan buat lo cerita sama gue tapi disatu sisi gue bukan ga peduli atau gimana, cuman karena waktu itu gue bingung dan belum bisa mencerna semuanya dengan baik. gue juga berasa ga capable aja untuk hal tersebut karna gue gak expert untuk hal hal religius kayak gini (jujur it was my first time experience to handle it so idk how to react). 
+
+nah, disini gue juga ga menyalahkan lo sepenuhnya dan kembali lagi karna semuanya adalah hak lo, tapi kayak disisi lain gue takut jadi temen deket yang gagal karna gabisa mempertahanin lo dengan keyakinan gue. cuman balik lagi gue jg tipe orang yang gabisa memaksakan atau menghasut PAHAM GA SIH? gue tau itu salah tapi beneran deh gue gabisa wkwk. please know that i never stopped caring karna gue tau perjalanan lo ga mudah, gue juga sangat menghargai betapa kuatnya lo bisa bertahan sejauh ini. tapi inget yaa, gue ngetik inipun gaada maksud untuk mengubah apa pun secara paksa dengan sikonnya cuman gue pengen lo tau kalau gue selalu terbuka buat lo. kayak, kalo lo emang lagi bingung terkait hal itu coba lo pikirin lagi deh semua perubahan yang akan terjadi nantinya. entah dari keluarga, teman dan semua orang orang sekitar kamu.. kamu harus mikirin itu mateng" dien, paham kan yaa? i'll pray for the best version of you dan semoga di 2026 nanti, kamu diberi kejelasan, ketenangan, dan jalan yang membawa kamu kembali ke versi dirimu yang paling jujur dan paling damai yaa, dien!
+
+may 2026 heal what hurts, answer what confuses, and guide you to the ending you truly deserve. apa pun pilihan hidupmu ke depan, aku bener" berharap kamu selalu dilindungi dan dikelilingi hal-hal baik. oiya makasih juga yaa di tahun ini juga masih dikasih waktu buat gue main bareng lo apalagi nonton demon slayer bareng (momentum penting di tahun ini karna menonton film yang sangat gue tunggu tunggu dan lo adalah orang yang nemenin gue HIHI SENANGNYAA) >_< lastly, you deserve a bunch of happiness ya dien. semangat teruss okaaay, may 2026 awalys give u reasons to smile ദ്ദി◝ ⩊ ◜.ᐟ`,
+                signature: "sincerely, liyaw ⋆.𐙚 ̊"
+            },
+            {
+                id: 3,
+                icon: "💌",
+                title: "Eirene",
+                password: "1606", // Ganti dengan 4 angka
+                content: `congrats u passed the key! (∩˃ᴗ˂∩) this password is based from your birthdate hehew.
+                
+                haiii sekaar!
+aku sengaja kirim ini buat kamu di penghujung tahun buat ngucapin makasih aja sih hehe. makasih banyak yaaaa udah selalu nemenin aku selama setahun inii. hal sesimpel kamu ngajak aku makan, main ke bawah, nugas, mabar dan lainnya itu bikin aku selalu seneng bareng kamu :D apalagii aku juga suka ketika kamu selalu excited dengerin cerita aku ketika aku lagi ada sesuatu yang mau diomongin dan aku jadi hepiii lagi kalo nongkrong sama kamuu. tbh there's many moment we shared together and i really admire that. ada banyak momen kecil, obrolan random yang ternyata ninggalin kesan besar di hati aku. apalagi kamu juga selalu ada kalo aku lagi sedih atau semacamnya HUHUHU T__T terimakasih banyak banyak yaa, sek! 
+
+aku juga mau bilang, thank you for being you. terima kasih udah jadi orang yang apa adanya, yang pernah bikin aku ngerasa ditemani, dimengerti, dan ga sendirian. i might not say it often, but i really appreciate you more than you know. tetep jadi sekar yang aku kenal yaaa dan semoga di 2026 nanti, hidup kamu dipenuhi hal-hal baik serta langkah kamu selalu dikelilingi orang-orang yang tulus. aku harap apa yang kamu perjuangkan juga bisa terealisasikan dengan baik nanti. may 2026 be gentle to you, heal what needs to be healed, and give you reasons to smile more often ꉂ(˵˃ ᗜ ˂˵) 
+
+lastly, aku selalu doain kamu selalu sehat, kuat, dan ga lupa untuk bahagia dengan cara kamu sendiri. thank you for being part of my 2025 yaa! && i hope you’ll still be part of many more chapters ahead <3`,
+                signature: "sincerely, liyaw ⋆.𐙚 ̊"
+            },
+            {
+                id: 4,
+                icon: "💌",
+                title: "Elysia",
+                password: "2904", // Ganti dengan 4 angka
+                content: `congrats u passed the key! (∩˃ᴗ˂∩) this password is based from your birthdate hehew.
+                
+                haiii iraaaa!
+gue sengaja kirim ini buat lo di penghujung tahun buat ngucapin makasih aja sih hehe. makasih banyak yaaaa udah selalu nemenin gue selama setahun inii. kita banyak main dan ngabisin momen berdua HIKS SEDIH BGT YAA rasanya there's many moment we shared together & i really admire that. ada banyak momen kecil, obrolan random yang ternyata ninggalin kesan besar di hati gue. begitupun juga ke lo, makasih yaa udah selalu jadiin gue sebagai tempat cerita dan pendengar lo. gue senengg sampe detik ini lo masih selalu terbuka ke gue dan yang lainn, gue selalu seneng juga ketika lo senengg. makanya lu harus hepi hepi terus yaa. AWAS AJAAA (๑·̀ᗝ·́)૭ 
+
+oiya gue juga mau bilang, thank you for being you. terima kasih udah jadi orang yang apa adanya, yang pernah bikin gue ngerasa ditemani, dimengerti, dan ga sendirian. i might not say it often, but i really appreciate you more than you know. semoga di 2026 nanti, hidup lo dipenuhi hal-hal baik dan langkah lo selalu dikelilingi orang-orang yang tulus. gue harap apa yang lo perjuangkan nanti juga bisa terealisasikan dengan baik. inget ya ra, gue selalu adaa buat lo kalo lo mau cerita ataupun semacamnya dan gue juga selalu doain yang terbaikk. may 2026 be gentle to you, heal what needs to be healed, and give you reasons to smile more often ꉂ(˵˃ ᗜ ˂˵) 
+
+lastly, gue selalu doain lo selalu sehat, kuat, dan ga lupa untuk bahagia dengan cara lo sendiri. thank you for being part of my 2025 yaa! && i hope you’ll still be part of many more chapters ahead <3`,
+                signature: "sincerely, liyaw ⋆.𐙚"
+            },
+            {
+                id: 5,
+                icon: "💌",
+                title: "Selene",
+                password: "2104", // Ganti dengan 4 angka
+                content: `congrats u passed the key! (∩˃ᴗ˂∩) this password is based from your birthdate hehew.
+                
+                haiii kailaa!
+aku sengaja kirim ini buat kamu di penghujung tahun buat ngucapin makasih aja sih hehe. makasih banyak yaaaa udah selalu hadir di hidup akuuu selama belakangan inii. apalagii kita sering bareng juga karna kamu mulai ngekos hihi. there's many moment we shared together and i really admire that. ada banyak momen kecil, obrolan random yang ternyata ninggalin kesan besar di hati aku. apalagi kamu juga selalu ada kalo aku lagi sedih atau semacamnya HUHUHU T__T terimakasih banyak banyak yaa! 
+
+aku juga mau bilang, thank you for being you. terima kasih udah jadi orang yang apa adanya, yang pernah bikin aku ngerasa ditemani, dimengerti, dan ga sendirian. i might not say it often, but i really appreciate you more than you know. semoga di 2026 nanti, hidup kamu dipenuhi hal-hal baik dan langkah kamu selalu dikelilingi orang-orang yang tulus. aku harap apa yang kamu perjuangkan juga bisa terealisasikan dengan baik nanti. may 2026 be gentle to you, heal what needs to be healed, and give you reasons to smile more often ꉂ(˵˃ ᗜ ˂˵) 
+
+lastly, aku selalu doain kamu selalu sehat, kuat, dan ga lupa untuk bahagia dengan cara kamu sendiri. thank you for being part of my 2025 yaa! && i hope you’ll still be part of many more chapters ahead <3`,
+                signature: "sincerely, liyaw ⋆.𐙚"
+            },
+            {
+                id: 6,
+                icon: "💌",
+                title: "Lyra",
+                password: "0616", // Ganti dengan 4 angka
+                content: `congrats u passed the key! (∩˃ᴗ˂∩) this password is based from your birthdate hehew.
+                
+                haiii anna!
+aku sengaja kirim ini buat kamu di penghujung tahun buat ngucapin makasih aja sih hehe. makasih banyak yaaaa udah nemeninn selama belakangan inii. apalagii di semester 5 yang banyak darderdor nya ini wkwkw. makasih ya naa udah percaya sama aku buat jadi salah satu tempat cerita kamuu dan pendengarmu. aku senengg tiap kamu cerita ke aku karna kamupun excited juga ketika aku cerita hihi. there's many moment we shared together and i really admire that. ada banyak momen kecil, obrolan random yang ternyata ninggalin kesan besar di hati aku. dann kita juga saling menguatkan ketika lagi sedih bareng wkwk T__T terimakasih banyak banyak yaa! 
+
+aku juga mau bilang, thank you for being you. terima kasih udah jadi orang yang apa adanya, yang pernah bikin aku ngerasa ditemani, dimengerti, dan ga sendirian. i might not say it often, but i really appreciate you more than you know. semoga di 2026 nanti, hidup kamu dipenuhi hal-hal baik dan langkah kamu selalu dikelilingi orang-orang yang tulus. aku harap apa yang kamu perjuangkan juga bisa terealisasikan dengan baik nanti. may 2026 be gentle to you, heal what needs to be healed, and give you reasons to smile more often ꉂ(˵˃ ᗜ ˂˵) 
+
+lastly, aku selalu doain kamu selalu sehat, kuat, dan ga lupa untuk bahagia dengan cara kamu sendiri. thank you for being part of my 2025 yaa! && i hope you’ll still be part of many more chapters ahead <3`,
+                signature: "sincerely, liyaw ⋆.𐙚"
+            }
+        ];
+
+        // =================================================
+        // JANGAN EDIT BAGIAN DI BAWAH INI
+        // =================================================
+        let currentLetter = null;
+
+function renderLetters() {
+    const grid = document.getElementById('letterGrid');
+    grid.innerHTML = letters.map(letter => `
+        <div class="envelope" onclick="openModal(${letter.id})">
+            <span class="lock-icon">🔐</span>
+            <span class="envelope-icon">${letter.icon}</span>
+            <div class="envelope-title">${letter.title}</div>
+        </div>
+    `).join('');
+}
+
+        function openModal(letterId) {
+            currentLetter = letters.find(l => l.id === letterId);
+            document.getElementById('modalTitle').textContent = currentLetter.title;
+            document.getElementById('modal').classList.add('active');
+            document.getElementById('passwordForm').style.display = 'block';
+            document.getElementById('letterContent').style.display = 'none';
+            
+            // Clear all PIN inputs
+            for(let i = 1; i <= 4; i++) {
+                document.getElementById('pin' + i).value = '';
+            }
+            
+            document.getElementById('errorMsg').style.display = 'none';
+            document.getElementById('pin1').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            currentLetter = null;
+        }
+
+        // Setup PIN input auto-advance
+        const pinInputs = ['pin1', 'pin2', 'pin3', 'pin4'];
+        
+        pinInputs.forEach((id, index) => {
+            const input = document.getElementById(id);
+            
+            input.addEventListener('input', function(e) {
+                // Only allow numbers
+                this.value = this.value.replace(/[^0-9]/g, '');
+                
+                if(this.value.length === 1 && index < 3) {
+                    document.getElementById(pinInputs[index + 1]).focus();
+                }
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                if(e.key === 'Backspace' && this.value === '' && index > 0) {
+                    document.getElementById(pinInputs[index - 1]).focus();
+                }
+                
+                if(e.key === 'Enter') {
+                    checkPassword();
+                }
+            });
+        });
+
+        function checkPassword() {
+            const pin = pinInputs.map(id => document.getElementById(id).value).join('');
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (pin === currentLetter.password) {
+                document.getElementById('passwordForm').style.display = 'none';
+                document.getElementById('letterContent').style.display = 'block';
+                document.getElementById('letterTitle').textContent = currentLetter.title;
+                document.getElementById('letterText').textContent = currentLetter.content;
+                document.getElementById('letterSignature').textContent = currentLetter.signature;
+                errorMsg.style.display = 'none';
+            } else {
+                errorMsg.style.display = 'block';
+                pinInputs.forEach(id => {
+                    document.getElementById(id).value = '';
+                });
+                document.getElementById('pin1').focus();
+            }
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('modal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        }
+
+        renderLetters();
+    </script>
+</body>
+</html>
